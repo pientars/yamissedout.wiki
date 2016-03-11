@@ -45,5 +45,6 @@ hooray!
 * if we average/smooth/bucketize the individual feature vectors? could use better models, but these results are shite.
 * maybe the beginning/end of the tagged sections aren't representative? only take the time in the middle?
 * try only with the same performers?
+* http://dsp.stackexchange.com/questions/14322/detection-of-wobbling-sound-with-rising-notes/14984#14984
 
 # RNN
