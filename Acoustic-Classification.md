@@ -39,6 +39,19 @@ Deep_Throat [ 809449       0       0]
 Facial [ 645948       0       0]]
 ```
 
+hmm, RF does *much* better, but the accuracy is still weird. how is `cross_val_score` computed for multi-class? maybe switch to using `KFoldStratified` so you can dump the confusion matrices for those runs as well? takes wayyyy longer
+
+```
+% time python classify_audio.py -m rf mfcc-balanced-afp.csv
+[ 0.44522185  0.44960357  0.46888403  0.45565936  0.49582809  0.46227611
+  0.48149473  0.48564235  0.44719825  0.44813908]
+               Anal Facial Pussy_Licking
+           Anal [804870   1612   2518]
+         Facial [  7974 635596   2378]
+  Pussy_Licking [  9730   4717 794553]
+real 1801.08
+```
+
 hooray!
 
 ### ideas
