@@ -46,6 +46,6 @@ hooray!
 * maybe the beginning/end of the tagged sections aren't representative? only take the time in the middle?
 * try only with the same performers?
 * http://dsp.stackexchange.com/questions/14322/detection-of-wobbling-sound-with-rising-notes/14984#14984
-* way more features? see http://yaafe.sourceforge.net/features.html
+* [way more features?](http://bmcfee.github.io/librosa/feature.html)
 
 # RNN
