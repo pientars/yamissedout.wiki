@@ -52,6 +52,18 @@ hmm, RF does *much* better, but the accuracy is still weird. how is `cross_val_s
 real 1801.08
 ```
 
+RF w/ librosa mfcc:
+
+```
+% time python classify_audio.py -m rf mfcc-librosa-balanced.csv
+[ 0.54570039  0.55262236  0.55625928  0.56614587  0.564044    0.56243256
+  0.57014741  0.55131439  0.67825514  0.8868337 ]
+               Blowjob Deep_Throat Facial
+        Blowjob [347540   1049    113]
+    Deep_Throat [  4490 198453     83]
+         Facial [  1818    370 159735]
+```
+
 hooray!
 
 ### ideas
