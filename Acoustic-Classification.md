@@ -94,6 +94,18 @@ better, but still only getting a 10-15% improvement over random guessing. the co
          Facial [  1017    584 137529]
 ```
 
+hmm RF does much better when it isn't balanced... but i'm assuming this is bc it's (1) overfitting and (2) taking advantage of the fact that just guessing blowjob you'll usually be right:
+
+```
+% time python classify_audio.py -m rf librosa-all-bdf.csv
+[ 0.73374812  0.72601544  0.69210069  0.70005953  0.73117727  0.69426165
+  0.67578345  0.68690625  0.71055443  0.67708554]
+               Blowjob Deep_Throat Facial
+        Blowjob [912273    367     19]
+    Deep_Throat [ 16460 158035     26]
+         Facial [  7382     96 131652]
+```
+
 and just blowjob vs. facial:
 
 ```
