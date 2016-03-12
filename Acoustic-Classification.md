@@ -71,6 +71,55 @@ hooray!
 * maybe the beginning/end of the tagged sections aren't representative? only take the time in the middle?
 * try only with the same performers?
 * http://dsp.stackexchange.com/questions/14322/detection-of-wobbling-sound-with-rising-notes/14984#14984
-* [way more features?](http://bmcfee.github.io/librosa/feature.html)
+* <s>[way more features?](http://bmcfee.github.io/librosa/feature.html)</s>
+
+## librosa features
+
+better, but still only getting a 10-15% improvement over random guessing. the confusion matrix results are misleading, and probably due to overfitting of the random forest classifier (see much worse CV accuracy results)
+
+```
+% time python classify_audio.py -m lr librosa-all-bdf-balanced.csv
+[ 0.33489078  0.39692398  0.35195172  0.36489828  0.42760635  0.36201694
+  0.33840164  0.41806678  0.46539472  0.38826049]
+               Blowjob Deep_Throat Facial
+        Blowjob [115626  53741  30633]
+    Deep_Throat [85603 67022 21896]
+         Facial [67427 36074 35629]
+% time python classify_audio.py -m rf librosa-all-bdf-balanced.csv
+[ 0.37534556  0.36359389  0.35956391  0.37827314  0.39622311  0.38421104
+  0.38483403  0.41347221  0.36382751  0.39881242]
+               Blowjob Deep_Throat Facial
+        Blowjob [199015    817    168]
+    Deep_Throat [  2176 172231    114]
+         Facial [  1017    584 137529]
+```
+
+and just blowjob vs. facial:
+
+```
+% time python classify_audio.py -m rf librosa-all-bf-balanced.csv&& time python classify_audio.py -m lr librosa-all-bf-balanced.csv && time python classify_audio.py -m sgd librosa-all-bf-balanced.csv
+[ 0.61424822  0.58980332  0.6145431   0.60413411  0.6202931   0.59900333
+  0.62613157  0.63845723  0.5953764   0.60510719]
+
+               Blowjob Facial
+        Blowjob [199795    205]
+         Facial [  2950 136180]
+[ 0.47521599  0.54686993  0.55898918  0.51953528  0.54858019  0.51817887
+  0.53262761  0.55981482  0.55863533  0.46144546]
+               Blowjob Facial
+        Blowjob [112498  87502]
+         Facial [60622 78508]
+[ 0.58968537  0.58992127  0.58974435  0.58974435  0.58974435  0.58974435
+  0.59183794  0.59263409  0.59036358  0.59009819]
+               Blowjob Facial
+        Blowjob [199998      2]
+         Facial [138200    930]
+```
+
+even worse. ~5-10% improvement over random guessing.
+
+### ideas
+* feature selection should help since i'm really just shooting in the dark here
+* i could still not have enough samples. i imagine these problems 
 
 # RNN
