@@ -39,7 +39,7 @@ Deep_Throat [ 809449       0       0]
 Facial [ 645948       0       0]]
 ```
 
-hmm, RF does *much* better, but the accuracy is still weird. how is `cross_val_score` computed for multi-class? maybe switch to using `KFoldStratified` so you can dump the confusion matrices for those runs as well? takes wayyyy longer
+hmm, RF does *much* better, but the accuracy is still weird. <s>how is `cross_val_score` computed for multi-class? maybe switch to using `KFoldStratified` so you can dump the confusion matrices for those runs as well? takes wayyyy longer</s>. RF is almost certainly just overfitting the data, hence, bad CV results good confusion matrix results (since i'm just training on everything).
 
 ```
 % time python classify_audio.py -m rf mfcc-balanced-afp.csv
