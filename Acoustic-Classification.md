@@ -106,6 +106,17 @@ hmm RF does much better when it isn't balanced... but i'm assuming this is bc it
          Facial [  7382     96 131652]
 ```
 
+yeah, definitely that. see the accuracy being better here when it's (likely) just always picking blowjob:
+```
+% time python classify_audio.py -m sgd librosa-all-bdf.csv
+[ 0.74422663  0.7442327   0.7442327   0.7442327   0.7442327   0.7442327
+  0.7442327   0.7442327   0.7442327   0.74423061]
+               Blowjob Deep_Throat Facial
+        Blowjob [912659      0      0]
+    Deep_Throat [174521      0      0]
+         Facial [139130      0      0]
+```
+
 and just blowjob vs. facial:
 
 ```
