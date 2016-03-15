@@ -67,7 +67,7 @@ RF w/ librosa mfcc:
 hooray!
 
 ### ideas
-* *if we average/smooth/bucketize the individual feature vectors? could use better models*, but these results are shite.
+* **if we average/smooth/bucketize the individual feature vectors? could use better models**, but these results are shite.
 * maybe the beginning/end of the tagged sections aren't representative? only take the time in the middle?
 * try only with the same performers?
 * http://dsp.stackexchange.com/questions/14322/detection-of-wobbling-sound-with-rising-notes/14984#14984
@@ -142,7 +142,7 @@ and just blowjob vs. facial:
 even worse. ~5-10% improvement over random guessing.
 
 ### ideas
-* *feature selection should help since i'm really just shooting in the dark here*
+* **feature selection should help since i'm really just shooting in the dark here**
 * i could still not have enough samples. i imagine these problems 
 
 # RNN
